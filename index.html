@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goatload, a download manager for Windows</title>
+<meta name="description" content="Goatload is a download manager for Windows 11. It takes over your browser's downloads, pulls each file over many connections at once, grabs videos to .mp4 and handles torrents.">
+<meta name="theme-color" content="#1e2023">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/stencil.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <mask id="goat-eye">
+      <rect width="64" height="64" fill="#fff"/>
+      <circle cx="31" cy="28" r="2.4"/>
+      <circle cx="11" cy="35" r="1.1"/>
+    </mask>
+    <symbol id="goat" viewBox="0 0 64 64">
+      <path mask="url(#goat-eye)" d="M7 35C9 28 17 21 28 19C35 18 41 19 45 23L50 33L52 54L37 56C35 48 31 43 25 43C19 43 14 43 11 41C8 40 6 38 7 35ZM29 21C30 10 42 3 53 6C59 8 62 14 60 21C57 15 50 11 43 13C38 15 36 18 37 22ZM43 27C49 24 57 25 63 30C57 33 50 33 45 31ZM19 42L23 53L27 42Z"/>
+    </symbol>
+    <symbol id="badge" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="9" fill="#9b3328"/>
+      <use href="#goat" x="5" y="5" width="54" height="54" fill="#d8a93e"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <a class="brand" href="./"><svg aria-hidden="true"><use href="#badge"/></svg>Goatload</a>
+  <nav aria-label="Site">
+    <a class="optional" href="#features">Features</a>
+    <a href="#download">Download</a>
+    <a href="privacy/">Privacy</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="yard" aria-labelledby="title">
+    <div class="yard-sky">
+      <svg class="yard-art" viewBox="0 0 1440 640" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+        <rect width="1440" height="640" fill="#17181b"/>
+        <rect y="200" width="1440" height="100" fill="#1b1d21"/>
+        <rect y="300" width="1440" height="70" fill="#212329"/>
+        <rect y="370" width="1440" height="55" fill="#2a292e"/>
+        <rect y="425" width="1440" height="40" fill="#372c2d"/>
+        <rect y="465" width="1440" height="30" fill="#52342b"/>
+        <rect y="495" width="1440" height="17" fill="#85572a"/>
+        <rect y="512" width="1440" height="8" fill="#d8a93e"/>
+        <rect y="520" width="1440" height="120" fill="#141517"/>
+        <circle cx="1392" cy="262" r="1.8" fill="#d8a93e"/>
+
+        <g fill="#0e0f11">
+          <rect x="520" y="484" width="470" height="4"/>
+          <rect x="520" y="500" width="470" height="4"/>
+          <rect x="530" y="474" width="6" height="46"/>
+          <rect x="585" y="474" width="6" height="46"/>
+          <rect x="640" y="474" width="6" height="46"/>
+          <rect x="695" y="474" width="6" height="46"/>
+          <rect x="750" y="474" width="6" height="46"/>
+          <rect x="805" y="474" width="6" height="46"/>
+          <rect x="860" y="474" width="6" height="46"/>
+          <rect x="915" y="474" width="6" height="46"/>
+        </g>
+
+        <g>
+          <path d="M1300 520V330h52v190z" fill="#2b2e33"/>
+          <path d="M1300 331a26 24 0 0 1 52 0z" fill="#34373d"/>
+          <path d="M1300 380h52M1300 430h52M1300 480h52" stroke="#222428" stroke-width="2"/>
+        </g>
+
+        <path d="M1030 520V388l32-80 98-46 98 46 32 80v132z" fill="#9b3328"/>
+        <path d="M1022 394l36-90 102-48 102 48 36 90" fill="none" stroke="#2a1916" stroke-width="9"/>
+        <g fill="#6e241c" stroke="#d9cfbd" stroke-opacity=".5" stroke-width="3">
+          <rect x="1112" y="418" width="48" height="102"/>
+          <rect x="1160" y="418" width="48" height="102"/>
+          <path d="M1112 418l48 102M1160 418l-48 102M1160 418l48 102M1208 418l-48 102" fill="none"/>
+          <rect x="1050" y="432" width="30" height="30" fill="#2a1916"/>
+          <rect x="1240" y="432" width="30" height="30" fill="#2a1916"/>
+          <rect x="1136" y="296" width="48" height="48" fill="#d8a93e"/>
+        </g>
+        <use href="#goat" x="1140" y="300" width="40" height="40" fill="#2a1916"/>
+
+        <circle cx="1002" cy="504" r="18" fill="#3e3120"/>
+        <circle cx="972" cy="498" r="24" fill="#4d3d22"/>
+        <path d="M972 498m-15 0a15 15 0 1 1 15 15a10 10 0 1 1 9-12a5 5 0 1 1-5-3" fill="none" stroke="#3a2e19" stroke-width="2"/>
+        <path transform="translate(974 476) scale(1.05)" fill="#0e0f11" d="M-30-36L-26-42L-20-46L-17-56L-8-61L-12-52L-10-46L-4-43L5-45L-2-38L0-33L24-33L30-40L31-35L28-29L28-15L26 0L23 0L22-12L18-12L17 0L14 0L14-14L-10-14L-11 0L-14 0L-15-13L-18-13L-18 0L-21 0L-21-17L-22-26L-24-30L-25-24L-27-30L-28-32Z"/>
+      </svg>
+
+      <div class="yard-copy">
+        <h1 id="title">Goatload</h1>
+        <p class="lede">A download manager for Windows that takes over your browser's downloads and pulls each file over many connections at once.</p>
+        <p class="lede-small">Written to replace IDM. No license key, no nag screens, no trial clock.</p>
+      </div>
+    </div>
+
+    <div class="window" role="img" aria-label="The Goatload window: two downloads running with 16 and 8 connections, one paused, one finished and one torrent seeding. Total speed 44.0 MB/s.">
+      <div class="window-bar">
+        <span class="title">Goatload</span>
+        <span class="tools"><span>Add</span><span>Resume</span><span>Pause</span><span>Delete</span><span>Settings</span></span>
+        <span class="total">&darr; 44.0 MB/s</span>
+      </div>
+      <div class="window-body">
+        <ul class="window-side">
+          <li class="on">All</li>
+          <li>Downloading</li>
+          <li>Finished</li>
+          <li>Seeding</li>
+          <li>Failed</li>
+          <li class="group">Types</li>
+          <li>Compressed</li>
+          <li>Programs</li>
+          <li>Video</li>
+          <li>Torrents</li>
+          <li class="lock"><svg viewBox="0 0 16 16"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7zm2 0h4V5a2 2 0 0 0-4 0z"/></svg>Private</li>
+        </ul>
+        <table class="rows">
+          <thead><tr><th>Name</th><th class="size">Size</th><th>Progress</th><th class="speed">Speed</th><th class="eta">ETA</th></tr></thead>
+          <tbody>
+            <tr><td class="name">ubuntu-26.04-desktop-amd64.iso</td><td class="size dim">6.1 GB</td><td><div class="pulls"><div class="strands" data-conns="16" data-from=".12" data-to=".66"></div><span>16&times;</span></div></td><td class="speed">31.4 MB/s</td><td class="eta dim">1m 52s</td></tr>
+            <tr><td class="name">LibreOffice_26.2.1_Win_x86-64.msi</td><td class="size dim">368 MB</td><td><div class="pulls"><div class="strands" data-conns="8" data-from=".04" data-to=".9"></div><span>8&times;</span></div></td><td class="speed">12.6 MB/s</td><td class="eta dim">3s</td></tr>
+            <tr class="paused"><td class="name">OBS-Studio-32.1-Windows-x64.zip</td><td class="size dim">210 MB</td><td><div class="strands" data-conns="8" data-from=".34" data-to=".34"></div></td><td class="speed dim">Paused</td><td class="eta dim"></td></tr>
+            <tr><td class="name">blender-5.2.0-windows-x64.zip</td><td class="size dim">412 MB</td><td><div class="strands done"></div></td><td class="speed dim">Done</td><td class="eta dim"></td></tr>
+            <tr><td class="name">debian-13.3.0-amd64-DVD-1.iso</td><td class="size dim">3.9 GB</td><td><div class="strands done"></div></td><td class="speed dim">&uarr; 1.2 MB/s</td><td class="eta dim">Seeding</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features" aria-labelledby="features-title">
+    <h2 id="features-title">What it does</h2>
+    <p class="intro">Goatload runs aria2 for files and torrents and yt-dlp with ffmpeg for video, and puts one window and one browser extension in front of them.</p>
+
+    <dl class="ledger">
+      <dt>Many pulls per file</dt>
+      <dd>
+        <p>Each download is split into pieces and fetched over up to 16 connections at once. Every progress bar shows those pieces as strands filling in, so you can watch the connections work.</p>
+        <p>Pause and resume whenever you like. A half-done download survives a crash or a reboot and picks up where it stopped, 20 GB ISOs included.</p>
+      </dd>
+
+      <dt>Takes over the browser</dt>
+      <dd>
+        <p>Extensions for Edge, Chrome and Firefox hand each download to Goatload with the site's cookies and referrer, so links that need you signed in still work.</p>
+        <p>The catch box pops up with the file name, size, folder and category. Pick <em>Start</em>, <em>Later</em> or <em>Cancel</em>. Hold <kbd>Alt</kbd> while you click a link and the browser downloads it the usual way. If Goatload can't be reached, the browser just downloads it itself.</p>
+      </dd>
+
+      <dt>Grabs the video you're watching</dt>
+      <dd>
+        <p>A Goatload button shows up over a playing video. Click it, pick a quality, and you get one .mp4. Under the hood that's yt-dlp and ffmpeg, joining the stream's pieces without re-encoding, so the file is ready seconds after the download ends.</p>
+      </dd>
+
+      <dt>Torrents and magnets</dt>
+      <dd>
+        <p>Goatload opens <code>magnet:</code> links and .torrent files. Before anything starts you get the file list with sizes and untick what you don't want. It seeds to a ratio of 1.0, then stops. Change the ratio, or stop as soon as it's done, in Settings.</p>
+      </dd>
+
+      <dt>Private, behind a PIN</dt>
+      <dd>
+        <p>Downloads from sites on your private list, or sent with "Download privately", go to their own folder and never show in the main list. They sit behind a PIN in a Private section that locks again when you minimize or walk away for five minutes.</p>
+        <p>They stay out of the browser's download history and Windows' Recent files too, and a finished one only says "Download finished".</p>
+      </dd>
+
+      <dt>Sits in the tray</dt>
+      <dd>
+        <p>Close the window and Goatload keeps working from the tray, with the total speed in the tooltip. It comes in two themes: Dusk, the dark one you see here, and Hayloft for daylight.</p>
+      </dd>
+    </dl>
+  </section>
+
+  <section class="section" aria-labelledby="idm-title">
+    <h2 id="idm-title">If you use IDM now</h2>
+    <p class="intro">Same habits: click a link, the box comes up, the file lands in a folder by type. Here is what's different.</p>
+    <div class="compare">
+      <div>
+        <h3>What's the same</h3>
+        <ul>
+          <li><b>The download dialog</b> is the catch box, with Start, Later and Cancel.</li>
+          <li><b>Folders by type</b>: Compressed, Documents, Music, Programs, Video, Torrents and Other, under <code>Downloads\Goatload</code>.</li>
+          <li><b>The video button</b> sits over the player, with a count on the toolbar icon.</li>
+          <li><b>Speed limit</b> and the number of downloads at once are in Settings.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What's different</h3>
+        <ul>
+          <li><b>No scheduler</b>, named queues or site grabber.</li>
+          <li><b>No DRM streams.</b> Netflix-style protected video can't be saved and Goatload doesn't try.</li>
+          <li><b>Windows 11 only.</b> There's no Mac or Linux version.</li>
+          <li><b>Torrents are in</b>, which IDM never did.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="download" id="download" aria-labelledby="download-title">
+    <div class="download-inner">
+      <p class="stamp" aria-hidden="true">Soon</p>
+      <div>
+        <h2 id="download-title">The installer is coming soon</h2>
+        <p>It's one per-user setup for Windows 11. No admin rights needed. aria2, yt-dlp and ffmpeg come inside, and it registers the browser extensions, magnet links and .torrent files for you.</p>
+        <p>The extensions will be on the Edge, Chrome and Firefox add-on stores. Links go here once they're approved. Questions in the meantime: <a href="https://github.com/chrisdfennell/goatload-site/issues">open an issue</a>.</p>
+        <!-- Store links: put each address in href and delete "hidden". -->
+        <ul class="stores">
+          <li hidden><a href="#">Microsoft Edge Add-ons</a></li>
+          <li hidden><a href="#">Chrome Web Store</a></li>
+          <li hidden><a href="#">Firefox Add-ons</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <svg aria-hidden="true"><use href="#badge"/></svg>
+  <p>Goatload: like a boatload, but goats. Made by Chris Fennell.</p>
+  <nav aria-label="Footer">
+    <a href="privacy/">Privacy policy</a>
+    <a href="https://github.com/chrisdfennell/goatload-site/issues">Contact</a>
+  </nav>
+</footer>
+
+<script src="strands.js"></script>
+</body>
+</html>

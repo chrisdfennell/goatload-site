@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy, Goatload</title>
+<meta name="description" content="Privacy policy for the Goatload browser extension and the Goatload app for Windows.">
+<meta name="theme-color" content="#1e2023">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/stencil.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <a class="brand" href="../"><img src="../mark.svg" alt="" width="32" height="32">Goatload</a>
+  <nav aria-label="Site">
+    <a class="optional" href="../#features">Features</a>
+    <a href="../#download">Download</a>
+    <a href="./" aria-current="page">Privacy</a>
+  </nav>
+</header>
+
+<main id="main" class="paper">
+  <h1>Privacy policy</h1>
+  <p class="effective">Effective December 19, 2026. Covers the Goatload extension for Edge, Chrome and Firefox, and the Goatload app for Windows.</p>
+
+  <p class="summary">Everything stays on your computer.</p>
+
+  <h2>The browser extension</h2>
+  <p>The extension's only job is to hand downloads and videos from your browser to the Goatload app installed on the same PC.</p>
+  <p>When a download is handed over, the extension sends the Goatload app:</p>
+  <ul>
+    <li>the download's address, file name and size;</li>
+    <li>the address of the page it came from (the referrer);</li>
+    <li>the browser's user agent;</li>
+    <li>the cookies of that site, so downloads that need you signed in still work.</li>
+  </ul>
+  <p>For a video it also sends the page's address and title, and the addresses of the video streams it found on the page.</p>
+  <p>All of this goes over the browser's native messaging channel, which only reaches the app installed on your PC. It never leaves the computer.</p>
+
+  <h2>What the extension doesn't do</h2>
+  <p>It has no analytics, no tracking and no servers of its own. It sends nothing over the network, collects nothing about you, and shares nothing with anyone. Nothing is sold, and nothing is used for anything except handing your downloads to the app.</p>
+  <p>Its few settings (the rules the app sends it, such as the minimum file size, and which tabs have videos) are kept in the browser's own extension storage. Removing the extension removes all of it.</p>
+
+  <h2>The Goatload app</h2>
+  <p>The app keeps its list of downloads and its settings in a database in your Windows profile (<code>%LOCALAPPDATA%\Goatload</code>). It has no account, no telemetry, no ads, and no update check of its own.</p>
+  <p>The cookies and referrer a download needs are stored encrypted with Windows' own data protection, tied to your Windows account, and deleted as soon as the download finishes. Private downloads are encrypted the same way.</p>
+  <p>The app connects to:</p>
+  <ul>
+    <li>the sites you download from;</li>
+    <li>for a torrent, its trackers and the other computers sharing it, as any torrent client does;</li>
+    <li>GitHub, at most once a day, when the bundled video tool yt-dlp checks for its own update.</li>
+  </ul>
+  <p>Nothing else. When you uninstall it, it asks whether to delete its download list and settings too. Your downloaded files are never touched.</p>
+
+  <h2>This website</h2>
+  <p>This site is hosted on GitHub Pages. It sets no cookies and runs no analytics, and its fonts are served from the site itself. GitHub may log visits as described in <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">its privacy statement</a>.</p>
+
+  <h2>Changes and contact</h2>
+  <p>If this policy changes, the new version goes on this page with a new effective date.</p>
+  <p>Questions: <a href="https://github.com/chrisdfennell/goatload-site/issues">open an issue on GitHub</a>.</p>
+</main>
+
+<footer class="footer">
+  <img src="../mark.svg" alt="" width="28" height="28">
+  <p>Goatload: like a boatload, but goats. Made by Chris Fennell.</p>
+  <nav aria-label="Footer">
+    <a href="./">Privacy policy</a>
+    <a href="https://github.com/chrisdfennell/goatload-site/issues">Contact</a>
+  </nav>
+</footer>
+</body>
+</html>
