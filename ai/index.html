@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goatload from the command line and AI assistants</title>
+<meta name="description" content="Every button in Goatload has a command. Run it from a terminal or a script, or connect an AI assistant to it through MCP.">
+<meta name="theme-color" content="#1e2023">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/stencil.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <a class="brand" href="../"><img src="../mark.svg" alt="" width="32" height="32">Goatload</a>
+  <nav aria-label="Site">
+    <a class="optional" href="../#features">Features</a>
+    <a href="./" aria-current="page">Command line</a>
+    <a href="../#download">Download</a>
+    <a class="optional" href="../privacy/">Privacy</a>
+  </nav>
+</header>
+
+<main id="main" class="cli">
+  <div class="cli-head">
+    <h1>Goatload from the command line</h1>
+    <p class="lede">Every button in Goatload has a command. Type them in a terminal, put them in a script, or let an AI assistant run them for you.</p>
+    <p class="lede-small">Coming in the next version. The installer puts <code>goatload</code> on your PATH, so it works in any new terminal.</p>
+  </div>
+
+  <div class="term" role="img" aria-label="A terminal: goatload add starts an Ubuntu ISO download, and goatload list shows it at 42 percent, 31.4 MB/s, with a finished torrent below it.">
+    <div class="window-bar">
+      <span class="title">Terminal</span>
+    </div>
+<pre><span class="in">goatload add https://releases.ubuntu.com/26.04/ubuntu-26.04-desktop-amd64.iso</span>
+Id  Name                            Status  Folder
+7   ubuntu-26.04-desktop-amd64.iso  queued  C:\Users\chris\Downloads\Goatload\Programs
+
+<span class="in">goatload list</span>
+Id  Name                            Status       Progress  Size    Speed      Eta
+7   ubuntu-26.04-desktop-amd64.iso  downloading  42.0%     6.1 GB  31.4 MB/s  1m
+6   debian-13.3.0-amd64-DVD-1.iso   seeding      100.0%    3.9 GB  1.2 MB/s
+
+<span class="in">goatload settings set speed-limit 5000</span>
+Key          Value  Help
+speed-limit  5000   Total speed limit in KB/s; 0 is no limit.</pre>
+  </div>
+
+  <section class="section" aria-labelledby="commands-title">
+    <h2 id="commands-title">The main commands</h2>
+    <p class="intro">Goatload keeps running in the tray, and <code>goatload</code> tells it what to do. If it isn't running, the first command starts it. Add <code>--help</code> to any command to see everything it takes.</p>
+
+    <dl class="ledger">
+      <dt>Downloads</dt>
+      <dd>
+        <dl class="cmds">
+          <dt><code>goatload add &lt;link&gt;</code></dt><dd>Add one or more links. <code>--folder</code>, <code>--category</code> and <code>--name</code> do what the Add box does; <code>--later</code> adds it paused.</dd>
+          <dt><code>goatload list</code></dt><dd>Everything in the list, newest first. <code>--view finished</code> or any other view or category narrows it.</dd>
+          <dt><code>goatload show 7</code></dt><dd>One download in full, with its log.</dd>
+          <dt><code>goatload pause 7</code>, <code>resume 7</code>, <code>pause-all</code></dt><dd>Stop and start, like the toolbar.</dd>
+          <dt><code>goatload remove 7 --yes</code></dt><dd>Take it off the list. Add <code>--delete-files</code> to delete the file as well.</dd>
+          <dt><code>goatload open 7</code>, <code>open-folder 7</code></dt><dd>Open the finished file, or the folder it's in.</dd>
+        </dl>
+      </dd>
+
+      <dt>Video</dt>
+      <dd>
+        <dl class="cmds">
+          <dt><code>goatload video add &lt;page&gt;</code></dt><dd>Save the video on that page as one .mp4. <code>--quality 1080</code> picks a height; the best one is the default.</dd>
+          <dt><code>goatload video qualities &lt;page&gt;</code></dt><dd>See which heights the page offers first.</dd>
+        </dl>
+      </dd>
+
+      <dt>Torrents</dt>
+      <dd>
+        <dl class="cmds">
+          <dt><code>goatload torrent add &lt;magnet or file&gt;</code></dt><dd>Add a magnet link or a .torrent file. It waits for you to pick its files, as it does in the window.</dd>
+          <dt><code>goatload torrent files 9</code></dt><dd>The file list, with numbers and sizes.</dd>
+          <dt><code>goatload torrent start 9 --files 1,3</code></dt><dd>Start with just those files. Leave out <code>--files</code> to take them all.</dd>
+        </dl>
+      </dd>
+
+      <dt>Settings</dt>
+      <dd>
+        <dl class="cmds">
+          <dt><code>goatload settings list</code></dt><dd>Every setting from the Settings window, with its value.</dd>
+          <dt><code>goatload settings set &lt;key&gt; &lt;value&gt;</code></dt><dd>Change one, with the same checks the window makes: folders, connections, downloads at once, speed limit, seed ratio, BitTorrent port, theme and the rest.</dd>
+        </dl>
+      </dd>
+
+      <dt>Private</dt>
+      <dd>
+        <dl class="cmds">
+          <dt><code>goatload private unlock</code></dt><dd>Asks for your PIN without showing it, then opens the private section to this command line for five idle minutes. The PIN is never an argument, so it stays out of your shell history.</dd>
+          <dt><code>goatload list --private</code></dt><dd>While it's open: the private downloads. <code>add --private</code>, <code>private mark 7</code>, <code>private sites</code> and <code>private lock</code> work the same way.</dd>
+        </dl>
+      </dd>
+    </dl>
+  </section>
+
+  <section class="section" aria-labelledby="scripts-title">
+    <h2 id="scripts-title">In scripts</h2>
+    <p class="intro">Add <code>--json</code> to any command and you get the answer as JSON instead of a table. Commands that delete something do nothing until you add <code>--yes</code>.</p>
+    <table class="codes">
+      <caption>What the exit code means</caption>
+      <tbody>
+        <tr><th scope="row">0</th><td>Done</td></tr>
+        <tr><th scope="row">1</th><td>Goatload couldn't do it, and says why</td></tr>
+        <tr><th scope="row">2</th><td>The command was typed wrong</td></tr>
+        <tr><th scope="row">3</th><td>Goatload isn't running and couldn't be started</td></tr>
+        <tr><th scope="row">4</th><td>There's no download with that number</td></tr>
+        <tr><th scope="row">5</th><td>The private section is locked</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section" id="mcp" aria-labelledby="mcp-title">
+    <h2 id="mcp-title">Connect an AI assistant</h2>
+    <p class="intro"><code>goatload mcp</code> is an MCP server built into the command line. Your assistant starts it, and it can then add, check, pause and sort out downloads when you ask it to. It runs on your PC only.</p>
+
+    <div class="setups">
+      <div class="setup">
+        <h3>Claude Code</h3>
+        <p>Run this once in a terminal:</p>
+        <div class="snippet"><pre><code>claude mcp add goatload -- goatload mcp</code></pre><button type="button" class="copy">Copy</button></div>
+      </div>
+
+      <div class="setup">
+        <h3>Claude Desktop</h3>
+        <p>In Settings, Developer, Edit Config, add this to <code>claude_desktop_config.json</code>, then restart Claude:</p>
+        <div class="snippet"><pre><code>{
+  "mcpServers": {
+    "goatload": {
+      "command": "goatload",
+      "args": ["mcp"]
+    }
+  }
+}</code></pre><button type="button" class="copy">Copy</button></div>
+      </div>
+
+      <div class="setup">
+        <h3>Cursor</h3>
+        <p>Add this to <code>.cursor\mcp.json</code> in your user folder:</p>
+        <div class="snippet"><pre><code>{
+  "mcpServers": {
+    "goatload": {
+      "command": "goatload",
+      "args": ["mcp"]
+    }
+  }
+}</code></pre><button type="button" class="copy">Copy</button></div>
+      </div>
+
+      <div class="setup">
+        <h3>VS Code</h3>
+        <p>Run <em>MCP: Open User Configuration</em> from the Command Palette and add:</p>
+        <div class="snippet"><pre><code>{
+  "servers": {
+    "goatload": {
+      "type": "stdio",
+      "command": "goatload",
+      "args": ["mcp"]
+    }
+  }
+}</code></pre><button type="button" class="copy">Copy</button></div>
+      </div>
+    </div>
+
+    <p class="aside">If your assistant says it can't find <code>goatload</code>, it was started before Goatload was installed. Restart it, or use the full path, <code>C:\Users\<i>you</i>\AppData\Local\Programs\Goatload\cli\goatload.exe</code>. In JSON, write each backslash twice.</p>
+  </section>
+
+  <section class="section" aria-labelledby="sees-title">
+    <h2 id="sees-title">What the assistant can and can't see</h2>
+    <div class="compare">
+      <div>
+        <h3>It can</h3>
+        <ul>
+          <li><b>Add downloads</b>, videos and torrents, and pick a torrent's files.</li>
+          <li><b>Check, pause, resume and remove</b> anything in the main list.</li>
+          <li><b>Read and change settings</b>, with the same limits as the Settings window.</li>
+          <li><b>Ask before it deletes.</b> Removing a download is marked as destructive, so your assistant checks with you first.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>It can't</h3>
+        <ul>
+          <li><b>See private downloads.</b> For the assistant they don't exist: they aren't listed or counted, and their numbers come back as "no such download".</li>
+          <li><b>Open the private section</b>, add to it, or add a link from your private sites at all.</li>
+          <li><b>Open a downloaded file</b>, since that could run it.</li>
+          <li><b>Reach Goatload from another computer.</b> It only talks to your own Windows account, on this PC.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="aside">One thing to know: an assistant that can also run terminal commands could use <code>goatload</code> itself while your private section is open to it. Lock it with <code>goatload private lock</code> when you're done, or let the five minutes run out.</p>
+  </section>
+
+  <section class="download" aria-labelledby="next-title">
+    <div class="download-inner">
+      <p class="stamp" aria-hidden="true">Next version</p>
+      <div>
+        <h2 id="next-title">It comes with the next version</h2>
+        <p>The command line and the MCP server ship inside the Goatload installer. There's nothing else to download and no account to make.</p>
+        <p>Questions or ideas for more commands: <a href="https://github.com/chrisdfennell/goatload-site/issues">open an issue</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <img src="../mark.svg" alt="" width="28" height="28">
+  <p>Goatload: like a boatload, but goats. Made by Chris Fennell.</p>
+  <nav aria-label="Footer">
+    <a href="../privacy/">Privacy policy</a>
+    <a href="https://github.com/chrisdfennell/goatload-site/issues">Contact</a>
+  </nav>
+</footer>
+
+<script>
+  for (const b of document.querySelectorAll(".copy")) {
+    b.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(b.previousElementSibling.textContent);
+        b.textContent = "Copied";
+      } catch {
+        b.textContent = "Select and copy";
+      }
+      setTimeout(() => { b.textContent = "Copy"; }, 2000);
+    });
+  }
+</script>
+</body>
+</html>

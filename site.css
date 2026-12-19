@@ -106,6 +106,7 @@ code { font: inherit; font-stretch: 85%; color: var(--chalk); }
   text-decoration: none;
   font-weight: 500;
   font-stretch: 88%;
+  white-space: nowrap;
 }
 .topbar nav a:hover, .topbar nav a[aria-current] { color: var(--hay); }
 
@@ -261,19 +262,19 @@ code { font: inherit; font-stretch: 85%; color: var(--chalk); }
   grid-template-columns: minmax(14rem, 1fr) 2fr;
   column-gap: clamp(2rem, 5vw, 5rem);
 }
-.ledger dt {
+.ledger > dt {
   font: 800 clamp(1.6rem, 2.4vw, 2rem)/1 var(--stencil);
   padding-top: 2.5rem;
   border-top: 1px solid var(--line);
 }
-.ledger dd {
+.ledger > dd {
   margin: 0;
   padding: 2.3rem 0 2.5rem;
   border-top: 1px solid var(--line);
   max-width: 40rem;
 }
-.ledger dd p { margin: 0 0 .8rem; }
-.ledger dd p:last-child { margin-bottom: 0; }
+.ledger > dd > p { margin: 0 0 .8rem; }
+.ledger > dd > p:last-child { margin-bottom: 0; }
 
 .compare {
   display: grid;
@@ -370,6 +371,107 @@ code { font: inherit; font-stretch: 85%; color: var(--chalk); }
 .paper li { margin-bottom: .55rem; }
 .paper li::marker { color: var(--hay); }
 
+/* Command line page */
+
+.cli-head {
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 9rem var(--gutter) 0;
+}
+.cli-head h1 {
+  font-size: clamp(3.5rem, 9vw, 7rem);
+  max-width: 16ch;
+}
+
+.term {
+  max-width: 64rem;
+  margin: 3.5rem auto 0;
+  margin-left: max(var(--gutter), calc((100% - var(--wide)) / 2 + var(--gutter)));
+  margin-right: var(--gutter);
+  background: var(--ground);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 1.5rem 4rem rgb(0 0 0 / .45);
+}
+.term pre {
+  margin: 0;
+  padding: 1.2rem 1.4rem 1.5rem;
+  overflow-x: auto;
+  font: .84rem/1.6 "Cascadia Mono", Consolas, monospace;
+  color: var(--dust);
+}
+.term .in { color: var(--chalk); }
+.term .in::before { content: "> "; color: var(--hay); }
+
+.cmds { margin: 0; }
+.cmds dt { margin-top: 1.1rem; }
+.cmds dt:first-child { margin-top: 0; }
+.cmds dd { margin: .25rem 0 0; color: var(--dust); }
+.cmds code, .setup code, .aside code, .intro code, .lede-small code { color: var(--hay); }
+.cmds dt code { color: var(--chalk); font-weight: 600; }
+
+.codes {
+  margin-top: 2.5rem;
+  border-collapse: collapse;
+  max-width: 36rem;
+}
+.codes caption {
+  text-align: left;
+  font: 800 1.75rem/1 var(--stencil);
+  padding-bottom: 1rem;
+}
+.codes th, .codes td {
+  text-align: left;
+  padding: .6rem 1.5rem .6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.codes th { font: 800 1.5rem/1 var(--stencil); color: var(--hay); width: 3rem; }
+.codes tr:first-child > * { border-top: 1px solid var(--line); }
+
+.setups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem clamp(2rem, 5vw, 5rem);
+  margin-top: 3rem;
+}
+.setup { min-width: 0; } /* a long code line scrolls inside its box instead of widening the page */
+.setup h3 { font-size: 1.75rem; }
+.setup p { margin: .75rem 0; }
+.snippet {
+  position: relative;
+  background: var(--ground);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--hay);
+}
+.snippet pre {
+  margin: 0;
+  padding: 1rem 5.5rem 1rem 1.1rem;
+  overflow-x: auto;
+  font: .84rem/1.55 "Cascadia Mono", Consolas, monospace;
+}
+.snippet pre code { font: inherit; color: var(--chalk); }
+.copy {
+  position: absolute;
+  top: .55rem;
+  right: .55rem;
+  font: 600 .85rem/1 var(--text);
+  font-stretch: 88%;
+  color: var(--chalk);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: .45rem .7rem;
+  cursor: pointer;
+}
+.copy:hover { border-color: var(--hay); }
+.aside {
+  max-width: 40rem;
+  margin: 2.5rem 0 0;
+  color: var(--dust);
+}
+.aside code { overflow-wrap: anywhere; }
+.cli .compare + .aside { margin-top: 2rem; }
+
 @media (max-width: 1100px) {
   .yard-art { height: 28rem; }
   .yard-copy { padding: 7.5rem var(--gutter) 19rem; min-height: 0; }
@@ -382,9 +484,9 @@ code { font: inherit; font-stretch: 85%; color: var(--chalk); }
   .topbar nav { gap: 1.1rem; }
   .window-body { grid-template-columns: 1fr; }
   .window-side, .window-bar .tools, .rows .size, .rows .eta { display: none; }
-  .ledger, .compare, .download-inner { grid-template-columns: 1fr; }
-  .ledger dt { padding-top: 2rem; }
-  .ledger dd { border-top: 0; padding: 1rem 0 2rem; }
+  .ledger, .compare, .download-inner, .setups { grid-template-columns: 1fr; }
+  .ledger > dt { padding-top: 2rem; }
+  .ledger > dd { border-top: 0; padding: 1rem 0 2rem; }
   .stamp { justify-self: start; }
 }
 
