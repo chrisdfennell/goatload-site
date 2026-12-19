@@ -1,6 +1,6 @@
 # goatload-site
 
-The website for Goatload, a download manager for Windows: https://chrisdfennell.github.io/goatload-site/
+The website for Goatload, a download manager for Windows: https://goatload.win/
 
 Plain HTML and CSS, served by GitHub Pages from `main`. The privacy policy is at `privacy/`.
 
