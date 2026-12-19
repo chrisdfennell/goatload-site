@@ -131,7 +131,7 @@ code { font: inherit; font-stretch: 85%; color: var(--chalk); }
   position: relative;
   max-width: var(--wide);
   margin: 0 auto;
-  padding: 10rem var(--gutter) 9rem;
+  padding: 9rem var(--gutter) 15rem;
   min-height: 40rem;
 }
 .yard-copy h1 {
@@ -370,11 +370,16 @@ code { font: inherit; font-stretch: 85%; color: var(--chalk); }
 .paper li { margin-bottom: .55rem; }
 .paper li::marker { color: var(--hay); }
 
-@media (max-width: 860px) {
-  .topbar nav { gap: 1.1rem; }
+@media (max-width: 1100px) {
   .yard-art { height: 28rem; }
   .yard-copy { padding: 7.5rem var(--gutter) 19rem; min-height: 0; }
-  .window { margin: -3rem var(--gutter) 0; }
+  .window { margin: -3rem var(--gutter) 0; overflow: hidden; }
+  .rows .eta { display: none; }
+  .strands { width: 11rem; }
+}
+
+@media (max-width: 860px) {
+  .topbar nav { gap: 1.1rem; }
   .window-body { grid-template-columns: 1fr; }
   .window-side, .window-bar .tools, .rows .size, .rows .eta { display: none; }
   .ledger, .compare, .download-inner { grid-template-columns: 1fr; }
