@@ -48,11 +48,12 @@
   <h2>The Goatload app</h2>
   <p>The app keeps its list of downloads and its settings in a database in your Windows profile (<code>%LOCALAPPDATA%\Goatload</code>). It has no account, no telemetry, no ads, and no update check of its own.</p>
   <p>The cookies and referrer a download needs are stored encrypted with Windows' own data protection, tied to your Windows account, and deleted as soon as the download finishes. Private downloads are encrypted the same way.</p>
+  <p>One exception: while a video download runs, yt-dlp reads that site's cookies from a plain-text file in Goatload's own temporary folder on your PC. The file is deleted when the job ends, or the next time Goatload starts if it was closed mid-job.</p>
   <p>The app connects to:</p>
   <ul>
     <li>the sites you download from;</li>
     <li>for a torrent, its trackers and the other computers sharing it, as any torrent client does;</li>
-    <li>GitHub, at most once a day, when the bundled video tool yt-dlp checks for its own update.</li>
+    <li>GitHub, when the bundled video tool yt-dlp checks for its own update: once a day after a successful check, about every six hours while the check keeps failing.</li>
   </ul>
   <p>Nothing else. When you uninstall it, it asks whether to delete its download list and settings too. Your downloaded files are never touched.</p>
 
