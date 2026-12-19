@@ -315,6 +315,18 @@ code { font: inherit; font-stretch: 85%; color: var(--chalk); }
 .download h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem; }
 .download p { margin: 0 0 .9rem; max-width: 38rem; }
 .download a { color: #f4efe4; }
+.get { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1rem; margin: 1.5rem 0 1.25rem !important; }
+.get > a {
+  display: inline-block;
+  background: var(--hay);
+  color: var(--barn) !important;
+  padding: .8rem 1.4rem .7rem;
+  font: 800 1.25rem/1 var(--stencil);
+  text-decoration: none;
+  transform: rotate(-1deg);
+}
+.get > a:hover, .get > a:focus-visible { background: #f4efe4; }
+.get span { opacity: .8; font-size: .95rem; }
 .stores { margin: 1.25rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .75rem; }
 .stores a {
   display: inline-block;
