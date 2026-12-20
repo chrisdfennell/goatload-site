@@ -25,7 +25,7 @@
 
 <main id="main" class="paper">
   <h1>Privacy policy</h1>
-  <p class="effective">Effective December 19, 2026. Covers the Goatload extension for Edge, Chrome and Firefox, and the Goatload app for Windows.</p>
+  <p class="effective">Effective December 20, 2026. Covers the Goatload extension for Edge, Chrome and Firefox, and the Goatload app for Windows.</p>
 
   <p class="summary">Everything stays on your computer.</p>
 
@@ -36,14 +36,15 @@
     <li>the download's address, file name and size;</li>
     <li>the address of the page it came from (the referrer);</li>
     <li>the browser's user agent;</li>
-    <li>the cookies of that site, so downloads that need you signed in still work.</li>
+    <li>the cookies of that site, so downloads that need you signed in still work;</li>
+    <li>where the browser window is on the screen, so Goatload's box opens on the same screen.</li>
   </ul>
-  <p>For a video it also sends the page's address and title, and the addresses of the video streams it found on the page.</p>
+  <p>For a video it sends the page's address and title, the addresses of the video streams it found on the page, the user agent, the window's position, and the cookies of the page and of the sites the streams come from.</p>
   <p>All of this goes over the browser's native messaging channel, which only reaches the app installed on your PC. It never leaves the computer.</p>
 
   <h2>What the extension doesn't do</h2>
   <p>It has no analytics, no tracking and no servers of its own. It sends nothing over the network, collects nothing about you, and shares nothing with anyone. Nothing is sold, and nothing is used for anything except handing your downloads to the app.</p>
-  <p>Its few settings (the rules the app sends it, such as the minimum file size, and which tabs have videos) are kept in the browser's own extension storage. Removing the extension removes all of it.</p>
+  <p>Its few settings (the rules the app sends it, such as the minimum file size, and the video streams seen in each open tab) are kept in the browser's own extension storage; the streams are forgotten when the browser closes. Removing the extension removes all of it.</p>
 
   <h2>The Goatload app</h2>
   <p>The app keeps its list of downloads and its settings in a database in your Windows profile (<code>%LOCALAPPDATA%\Goatload</code>). It has no account, no telemetry, no ads, and no update check of its own.</p>
