@@ -327,6 +327,14 @@ code { font: inherit; font-stretch: 85%; color: var(--chalk); }
 }
 .get > a:hover, .get > a:focus-visible { background: #f4efe4; }
 .get span { opacity: .8; font-size: .95rem; }
+.download h3 { font: 800 1.6rem/1.1 var(--stencil); margin: 2.5rem 0 .75rem; }
+.download code { color: #f4efe4; font-weight: 600; }
+.type-this { display: flex; width: fit-content; max-width: 100% !important; margin: 1.1rem 0 !important; background: var(--ground); border-left: 6px solid var(--hay); }
+.type-this code { padding: .85rem 1.1rem; font-size: 1.1rem; overflow-wrap: anywhere; user-select: all; }
+.type-this button[hidden] { display: none; }
+.type-this button { flex: none; min-width: 6.5rem; padding: 0 1.1rem; border: 0; background: var(--hay); color: #4a1710; font: 800 1.1rem/1 var(--stencil); cursor: pointer; }
+.type-this button:hover, .type-this button:focus-visible { background: #f4efe4; }
+.later { margin-bottom: 2.5rem !important; }
 .stores { margin: 1.25rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .75rem; }
 .stores a {
   display: inline-block;
